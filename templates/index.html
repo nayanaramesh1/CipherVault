@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AES Secure File System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AES Secure File Encryption with HMAC</h1>
+
+    <div class="card">
+
+        <h2>Encrypt File</h2>
+
+        <form action="/encrypt" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br><br>
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+            >
+            <br><br>
+            <button type="submit">Encrypt</button>
+        </form>
+        
+
+    </div>
+
+    {% if encrypted_file %}
+
+    <div class="card success">
+
+        <h3>Encryption Successful</h3>
+
+        <p><strong>HMAC:</strong></p>
+
+        <textarea rows="4">{{ hmac_value }}</textarea>
+
+        <br><br>
+
+        <a href="/download/{{ encrypted_file }}">
+            Download Encrypted File
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    {% if ai_report %}
+
+    <div class="card">
+
+        <h2>AI Security Analysis</h2>
+
+        <p>
+            <strong>Entropy:</strong> {{ entropy }}
+        </p>
+
+        <ul>
+            {% for item in ai_report %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <div class="card">
+
+        <h2>Decrypt File</h2>
+
+        <form action="/decrypt" method="post" enctype="multipart/form-data">
+
+            <input type="file" name="encrypted_file" required>
+
+            <textarea
+                name="hmac"
+                placeholder="Enter HMAC"
+                required
+            ></textarea>
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+            >
+
+            <button type="submit">Verify & Decrypt</button>
+
+        </form>
+
+    </div>
+    
+    {% if tampered %}
+
+    <div class="card danger">
+
+        <h2>⚠ File Tampering Detected</h2>
+
+        <p>
+            HMAC verification failed.
+            The encrypted file may have been modified.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    {% if decryption_success %}
+
+    <div class="success">
+
+        <h3>
+            Decryption Successful
+        </h3>
+
+        <a href="/download/{{ decrypted_file }}">
+            Download Decrypted File
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

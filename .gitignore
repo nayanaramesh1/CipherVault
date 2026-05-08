@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+venv/
+env/
+
+uploads/*
+encrypted/*
+decrypted/*
+
+!uploads/.gitkeep
+!encrypted/.gitkeep
+!decrypted/.gitkeep
+
+.vscode/
+.env
